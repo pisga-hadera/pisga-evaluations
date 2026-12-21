@@ -101,7 +101,14 @@
   .tn-menu button { display: block; width: 100%; text-align: right; font: inherit; font-size: 15px; background: none; border: 0;
     border-radius: 8px; padding: 9px 12px; cursor: pointer; color: var(--dark); }
   .tn-menu button:hover, .tn-menu button.active { background: var(--teal-soft); color: #1d7f86; }
-  .container { padding-top: 44px; }
+  .container { padding-top: 28px; }
+  /* כותרת קומפקטית: לוגו וכותרת משנה בשורה אחת, הלשוניות מיד מתחת */
+  .header { padding: 14px 20px 8px !important; }
+  .header-content { display: flex; align-items: center; justify-content: center; gap: 14px; }
+  .header .logo-circle { width: 64px !important; height: auto !important; margin: 0 !important; }
+  .header .subtitle { margin: 0 !important; font-size: 1rem !important; }
+  .header .divider-line { display: none; }
+  .top-nav { padding-top: 4px; }
   .fill-h { font-size: 18px; margin: 28px 0 10px; color: var(--dark); }
   .fill-wrap { overflow-x: auto; background: var(--white); border: 1px solid var(--gray-light); border-radius: 14px; }
   .fill-table { width: 100%; border-collapse: collapse; font-size: 15px; }
