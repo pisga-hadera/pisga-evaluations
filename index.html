@@ -82,17 +82,20 @@
     margin: 24px auto 0; border-radius: 2px;
   }
   .container { max-width: 1200px; margin: 0 auto; padding: 60px 20px 120px; }
-  /* תפריט עליון: לשוניות הפוכות שיורדות מתחתית הכותרת */
-  .top-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; padding: 0 16px;
+  /* תפריט עליון: לשוניות תיקייה שעולות מהקו שמתחת לכותרת; הלשונית הפעילה מתחברת לתוכן */
+  .top-nav { display: flex; justify-content: center; align-items: flex-end; gap: 4px; padding: 0 16px;
     background: var(--white); border-bottom: 1px solid var(--gray-light); position: relative; z-index: 20; margin-top: -1px; }
   .tn-item { position: relative; }
-  .tn-tab { font: inherit; font-size: 15px; font-weight: 600; color: var(--gray); background: var(--bg);
-    border: 1px solid var(--gray-light); border-top: 0; border-radius: 0 0 14px 14px; padding: 9px 20px 11px;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 6px; margin-bottom: -1px; transition: all .15s; }
+  .tn-tab { position: relative; font: inherit; font-size: 15px; font-weight: 600; color: var(--gray); background: var(--white);
+    border: 1px solid transparent; border-bottom: 0; border-radius: 14px 14px 0 0; padding: 11px 24px 12px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 7px; margin-bottom: -1px; transition: color .15s, background .15s; }
   .tn-tab:hover { color: #1d7f86; background: var(--teal-soft); }
-  .tn-tab.active { color: #fff; background: linear-gradient(135deg, #2E7580, var(--teal)); border-color: transparent; }
-  .tn-tab .car { font-size: 11px; opacity: .8; }
-  .tn-menu { display: none; position: absolute; top: 100%; right: 0; min-width: 220px; background: var(--white);
+  .tn-tab.active { color: var(--dark); background: var(--bg); border-color: var(--gray-light); font-weight: 700; }
+  .tn-tab.active::before { content: ''; position: absolute; top: -1px; right: 14px; left: 14px; height: 3px;
+    border-radius: 0 0 3px 3px; background: linear-gradient(90deg, var(--orange), var(--teal)); }
+  .tn-tab .car { font-size: 10px; opacity: .7; transition: transform .15s; }
+  .tn-item.open .tn-tab .car { transform: rotate(180deg); }
+  .tn-menu { display: none; position: absolute; top: 100%; right: 50%; transform: translateX(50%); min-width: 220px; background: var(--white);
     border: 1px solid var(--gray-light); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.08); padding: 6px; margin-top: 6px; }
   .tn-item.open .tn-menu { display: block; }
   .tn-menu button { display: block; width: 100%; text-align: right; font: inherit; font-size: 15px; background: none; border: 0;
@@ -123,7 +126,7 @@
   .fill-msg { font-size: 12px; } .fill-msg.ok { color: #1E6B34; } .fill-msg.err { color: #B91C1C; }
   .fill-foot { color: var(--gray); font-size: 13px; margin-top: 14px; }
   .archive-note { background: var(--orange-soft); color: #9a5b0c; border-radius: 12px; padding: 10px 16px; margin-bottom: 20px; font-size: 14px; }
-  @media (max-width: 600px) { .tn-tab { padding: 8px 12px 10px; font-size: 14px; } }
+  @media (max-width: 600px) { .tn-tab { padding: 9px 13px 10px; font-size: 14px; } }
 
   .section-title {
     font-size: 1.75rem; font-weight: 700; color: var(--dark);
