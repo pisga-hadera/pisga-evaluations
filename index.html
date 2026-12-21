@@ -93,6 +93,21 @@
   .year-nav button:hover { background: var(--teal-soft); }
   .year-nav button.active { background: var(--teal-soft); color: #1d7f86; font-weight: 700; }
   .year-nav .yn-count { font-size: 12px; color: var(--gray); background: var(--bg); border-radius: 10px; padding: 1px 8px; }
+  .fill-h { font-size: 18px; margin: 28px 0 10px; color: var(--dark); }
+  .fill-wrap { overflow-x: auto; background: var(--white); border: 1px solid var(--gray-light); border-radius: 14px; }
+  .fill-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .fill-table th { text-align: right; background: var(--teal-soft); color: #1d7f86; font-weight: 700; padding: 10px 14px; white-space: nowrap; }
+  .fill-table td { padding: 10px 14px; border-top: 1px solid var(--gray-light); vertical-align: middle; }
+  .fill-course { font-weight: 600; min-width: 220px; }
+  .fill-num { white-space: nowrap; }
+  .fill-muted { color: var(--gray); font-size: 13px; }
+  .fill-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-left: 6px; vertical-align: middle; }
+  .fill-dot.g { background: #10B981; } .fill-dot.y { background: #F5B301; } .fill-dot.r { background: #EF4444; } .fill-dot.n { background: #D1D5DB; }
+  .fill-st { display: inline-block; font-size: 13px; padding: 3px 10px; border-radius: 12px; background: var(--bg); color: var(--gray); white-space: nowrap; }
+  .fill-st.done { background: #D7F0DD; color: #1E6B34; text-decoration: none; font-weight: 700; }
+  .fill-st.prep, .fill-st.collect { background: var(--teal-soft); color: #1d7f86; }
+  .fill-st.none, .fill-st.few { background: #FDE7D0; color: #8A4F08; }
+  .fill-foot { color: var(--gray); font-size: 13px; margin-top: 14px; }
   .archive-note { background: var(--orange-soft); color: #9a5b0c; border-radius: 12px; padding: 10px 16px; margin-bottom: 20px; font-size: 14px; }
   @media (max-width: 860px) {
     .layout { flex-direction: column; gap: 0; }
@@ -780,12 +795,56 @@
     const nav = document.getElementById('yearNav');
     if (!nav) return;
     const count = y => (data.categories || []).filter(c => catYear(c) === y).length;
-    const btn = (y, label) => `<button class="${y === currentYear ? 'active' : ''}" onclick="selectYear(${y})">
+    const btn = (y, label) => `<button class="${y === currentYear && currentView !== 'fill' ? 'active' : ''}" onclick="selectYear(${y})">
       <span>${label}</span><span class="yn-count">${count(y)}</span></button>`;
     const archive = yearsList().filter(y => y !== CURRENT_YEAR);
     nav.innerHTML = `<h4>השנה</h4>${btn(CURRENT_YEAR, yearName(CURRENT_YEAR))}` +
+      `<button class="${currentView === 'fill' ? 'active' : ''}" onclick="showFill()"><span>מילוי משובים</span><span class="yn-count">●</span></button>` +
       (archive.length ? `<div class="yn-sep"></div><h4>ארכיון</h4>` + archive.map(y => btn(y, yearName(y))).join('') : '');
   }
+  async function showFill() {
+    currentView = 'fill';
+    window.location.hash = 'fill';
+    renderYearNav();
+    const main = document.getElementById('mainContent');
+    main.innerHTML = `<h2 class="section-title">מילוי משובים · ${yearName(CURRENT_YEAR)}</h2>
+      <p class="section-desc">שאלון אמצע הדרך (מפגש 5): כמה מהמשתתפים ענו בכל השתלמות, ומה מצב הדוח</p>
+      <div id="fillBox"><div class="loading-state"><div class="loading-spinner"></div><p>טוען...</p></div></div>`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    let d;
+    try {
+      const r = await fetch(`https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/main/fill-status.json?t=${Date.now()}`);
+      if (!r.ok) throw new Error(r.status);
+      d = await r.json();
+    } catch (e) {
+      document.getElementById('fillBox').innerHTML = '<div class="empty-state"><p>עוד אין נתוני מילוי.</p></div>';
+      return;
+    }
+    const fmtDate = s => { const [y, m, dd] = s.split('-'); return `${Number(dd)}.${Number(m)}`; };
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const isPast = c => new Date(c.date + 'T00:00:00') < today;
+    const fillCell = c => {
+      if (c.responses === null) return '<span class="fill-muted">—</span>';
+      if (!c.people) return `${c.responses} <span class="fill-muted">מתוך (לא ידוע)</span>`;
+      const pct = Math.round(100 * c.responses / c.people);
+      const cls = pct >= 70 ? 'g' : pct >= 50 ? 'y' : 'r';
+      return `<span class="fill-dot ${isPast(c) || c.responses ? cls : 'n'}"></span>${c.responses} מתוך ${c.people} <span class="fill-muted">(${pct}%)</span>`;
+    };
+    const stCell = c => c.code === 'done' && c.link
+      ? `<a class="fill-st done" href="${escapeHtml(c.link)}" target="_blank" rel="noopener">${escapeHtml(c.status)} ←</a>`
+      : `<span class="fill-st ${c.code}">${escapeHtml(c.status)}</span>`;
+    const rows = list => list.map(c => `<tr>
+        <td class="fill-course">${escapeHtml(c.course)}</td><td>${escapeHtml(c.coord || '')}</td>
+        <td class="fill-num">${fmtDate(c.date)}</td><td class="fill-num">${fillCell(c)}</td><td>${stCell(c)}</td></tr>`).join('');
+    const past = d.courses.filter(isPast).reverse(), next = d.courses.filter(c => !isPast(c));
+    const table = (title, list) => list.length ? `<h3 class="fill-h">${title}</h3>
+      <div class="fill-wrap"><table class="fill-table"><thead><tr><th>השתלמות</th><th>רכז/ת</th><th>מפגש 5</th><th>ענו</th><th>מצב</th></tr></thead>
+      <tbody>${rows(list)}</tbody></table></div>` : '';
+    document.getElementById('fillBox').innerHTML =
+      table('המפגש החמישי כבר התקיים', past) + table('מפגשים קרובים', next) +
+      `<p class="fill-foot"><span class="fill-dot g"></span>70% ומעלה <span class="fill-dot y"></span>50%–70% <span class="fill-dot r"></span>פחות מ-50% · דוח נבנה כשמולאו 7 משובים לפחות · עודכן: ${escapeHtml(d.updated || '')}</p>`;
+  }
+
   function selectYear(y) {
     currentYear = y;
     window.location.hash = y === CURRENT_YEAR ? '' : 'year-' + y;
@@ -1510,6 +1569,7 @@
 
   window.addEventListener('hashchange', () => {
     const hash = decodeURIComponent(window.location.hash.replace('#', ''));
+    if (hash === 'fill') { if (currentView !== 'fill') showFill(); return; }
     const cat = hash && data.categories.find(c => c.id === hash);
     if (cat) { currentYear = catYear(cat); renderYearNav(); showCategory(hash); }
     else { const m = hash.match(/^year-(\d+)$/); currentYear = m ? Number(m[1]) : CURRENT_YEAR; renderHome(); }
@@ -1520,6 +1580,7 @@
     if (isAdmin()) document.body.classList.add('admin-mode');
     await fetchData();
     const hash = decodeURIComponent(window.location.hash.replace('#', ''));
+    if (hash === 'fill') { if (currentView !== 'fill') showFill(); return; }
     const cat = hash && data.categories.find(c => c.id === hash);
     if (cat) { currentYear = catYear(cat); renderYearNav(); showCategory(hash); }
     else { const m = hash.match(/^year-(\d+)$/); currentYear = m ? Number(m[1]) : CURRENT_YEAR; renderHome(); }
