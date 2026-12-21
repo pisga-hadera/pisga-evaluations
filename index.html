@@ -10,7 +10,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=Heebo:wght@300;400;500;700;900&family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --orange: #F39C2C;
@@ -82,33 +82,41 @@
     margin: 24px auto 0; border-radius: 2px;
   }
   .container { max-width: 1200px; margin: 0 auto; padding: 60px 20px 120px; }
-  /* תפריט עליון: לשוניות תיקייה שעולות מהקו שמתחת לכותרת; הלשונית הפעילה מתחברת לתוכן */
-  .top-nav { display: flex; justify-content: center; align-items: flex-end; gap: 4px; padding: 0 16px;
-    background: var(--white); border-bottom: 1px solid var(--gray-light); position: relative; z-index: 20; margin-top: -1px; }
+  /* כותרת: לוגו בגודל מלא + שם המרחב; הלשוניות יושבות על הקו התחתון של הכותרת */
+  .header { padding: 22px 24px 0 !important; text-align: start !important; }
+  .header::before, .header::after { display: none; }
+  .hd { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 20px; }
+  .hd-logo { height: 104px; width: auto; display: block; }
+  .hd-title { font-family: 'Rubik', 'Heebo', sans-serif; font-weight: 700; font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+    line-height: 1.25; color: #2A2B2D; letter-spacing: -0.01em; margin: 0; }
+  .hd-sub { color: #4A4C4F; font-size: 1.0625rem; margin: 4px 0 0; }
+  .top-nav { max-width: 1200px; margin: 18px auto 0; display: flex; align-items: flex-end; gap: 6px; }
   .tn-item { position: relative; }
-  .tn-tab { position: relative; font: inherit; font-size: 15px; font-weight: 600; color: var(--gray); background: var(--white);
-    border: 1px solid transparent; border-bottom: 0; border-radius: 14px 14px 0 0; padding: 11px 24px 12px;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 7px; margin-bottom: -1px; transition: color .15s, background .15s; }
-  .tn-tab:hover { color: #1d7f86; background: var(--teal-soft); }
-  .tn-tab.active { color: var(--dark); background: var(--bg); border-color: var(--gray-light); font-weight: 700; }
-  .tn-tab.active::before { content: ''; position: absolute; top: -1px; right: 14px; left: 14px; height: 3px;
-    border-radius: 0 0 3px 3px; background: linear-gradient(90deg, var(--orange), var(--teal)); }
+  .tn-tab { position: relative; font-family: 'Rubik', 'Heebo', sans-serif; font-size: 1rem; font-weight: 500;
+    color: #4A4C4F; background: transparent; border: 1px solid transparent; border-bottom: 0;
+    border-radius: 14px 14px 0 0; padding: 10px 22px 12px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px; margin-bottom: -1px; transition: color .15s, background .15s; }
+  .tn-tab:hover { color: #256069; background: #EDF9FB; }
+  .tn-tab:focus-visible { outline: 2px solid #2E7580; outline-offset: 2px; }
+  .tn-tab.active { color: #256069; font-weight: 600; background: var(--bg); border-color: #E3E6E7; }
+  .tn-tab.active::before { content: ''; position: absolute; top: -1px; inset-inline: -1px; height: 4px;
+    border-radius: 14px 14px 0 0; background: linear-gradient(to right, #6ECBD9 50%, #F9A349 50%); }
   .tn-tab .car { font-size: 10px; opacity: .7; transition: transform .15s; }
   .tn-item.open .tn-tab .car { transform: rotate(180deg); }
-  .tn-menu { display: none; position: absolute; top: 100%; right: 50%; transform: translateX(50%); min-width: 220px; background: var(--white);
+  @media (max-width: 600px) {
+    .header { padding: 16px 14px 0 !important; }
+    .hd { gap: 12px; } .hd-logo { height: 72px; }
+    .hd-sub { font-size: .95rem; }
+    .top-nav { margin-top: 12px; gap: 2px; }
+    .tn-tab { padding: 9px 13px 10px; font-size: .95rem; }
+  }
+  .tn-menu { display: none; position: absolute; top: 100%; inset-inline-start: 0; min-width: 220px; background: var(--white);
     border: 1px solid var(--gray-light); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.08); padding: 6px; margin-top: 6px; }
   .tn-item.open .tn-menu { display: block; }
   .tn-menu button { display: block; width: 100%; text-align: right; font: inherit; font-size: 15px; background: none; border: 0;
     border-radius: 8px; padding: 9px 12px; cursor: pointer; color: var(--dark); }
   .tn-menu button:hover, .tn-menu button.active { background: var(--teal-soft); color: #1d7f86; }
   .container { padding-top: 28px; }
-  /* כותרת קומפקטית: לוגו וכותרת משנה בשורה אחת, הלשוניות מיד מתחת */
-  .header { padding: 14px 20px 8px !important; }
-  .header-content { display: flex; align-items: center; justify-content: center; gap: 14px; }
-  .header .logo-circle { width: 64px !important; height: auto !important; margin: 0 !important; }
-  .header .subtitle { margin: 0 !important; font-size: 1rem !important; }
-  .header .divider-line { display: none; }
-  .top-nav { padding-top: 4px; }
   .fill-h { font-size: 18px; margin: 28px 0 10px; color: var(--dark); }
   .fill-wrap { overflow-x: auto; background: var(--white); border: 1px solid var(--gray-light); border-radius: 14px; }
   .fill-table { width: 100%; border-collapse: collapse; font-size: 15px; }
@@ -133,7 +141,6 @@
   .fill-msg { font-size: 12px; } .fill-msg.ok { color: #1E6B34; } .fill-msg.err { color: #B91C1C; }
   .fill-foot { color: var(--gray); font-size: 13px; margin-top: 14px; }
   .archive-note { background: var(--orange-soft); color: #9a5b0c; border-radius: 12px; padding: 10px 16px; margin-bottom: 20px; font-size: 14px; }
-  @media (max-width: 600px) { .tn-tab { padding: 9px 13px 10px; font-size: 14px; } }
 
   .section-title {
     font-size: 1.75rem; font-weight: 700; color: var(--dark);
@@ -574,13 +581,15 @@
 <body>
 
 <header class="header">
-  <div class="header-content">
-    <img src="logo-h.png" alt="פסג״ה" class="logo-circle" onerror="this.style.display='none'">
-    <p class="subtitle">מאגר מרוכז של ניתוחים, דוחות ומשובים</p>
-    <div class="divider-line"></div>
+  <div class="hd">
+    <img src="logo-h.png" alt="הערכת תהליכים · פסג&quot;ה חדרה" class="hd-logo" onerror="this.style.display='none'">
+    <div class="hd-text">
+      <h1 class="hd-title">מרחב הניתוחים וההערכה</h1>
+      <p class="hd-sub">ניתוחים, דוחות ומשובים של מרכז פסג"ה חדרה</p>
+    </div>
   </div>
+  <nav class="top-nav" id="yearNav"></nav>
 </header>
-<nav class="top-nav" id="yearNav"></nav>
 
 <main class="container" id="mainContent">
   <div class="loading-state">
