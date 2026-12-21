@@ -85,32 +85,34 @@
   /* כותרת: לוגו בגודל מלא + שם המרחב; הלשוניות יושבות על הקו התחתון של הכותרת */
   .header { padding: 22px 24px 0 !important; text-align: start !important; }
   .header::before, .header::after { display: none; }
-  .hd { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 20px; }
-  .hd-logo { height: 104px; width: auto; display: block; }
-  .hd-title { font-family: 'Rubik', 'Heebo', sans-serif; font-weight: 700; font-size: clamp(1.4rem, 2.6vw, 1.8rem);
-    line-height: 1.25; color: #2A2B2D; letter-spacing: -0.01em; margin: 0; }
-  .hd-sub { color: #4A4C4F; font-size: 1.0625rem; margin: 4px 0 0; }
-  .top-nav { max-width: 1200px; margin: 18px auto 0; display: flex; align-items: flex-end; gap: 6px; }
+  .hd { max-width: 1200px; margin: 0 auto; display: flex; align-items: flex-end; gap: 16px; }
+  .hd-logo { height: 96px; width: auto; display: block; margin-bottom: 14px; }
+  .hd-text { padding-bottom: 22px; }
+  .header .hd-title { font-family: 'Heebo', 'Assistant', sans-serif; font-weight: 500; font-size: 1.35rem;
+    line-height: 1.3; color: #256069; margin: 0; }
+  .header .hd-sub { color: #6B6E71; font-size: .95rem; margin: 2px 0 0; }
+  .top-nav { margin-inline-start: auto; display: flex; align-items: flex-end; gap: 4px; }
   .tn-item { position: relative; }
-  .tn-tab { position: relative; font-family: 'Rubik', 'Heebo', sans-serif; font-size: 1rem; font-weight: 500;
+  .tn-tab { position: relative; font-family: 'Heebo', 'Assistant', sans-serif; font-size: .98rem; font-weight: 500;
     color: #4A4C4F; background: transparent; border: 1px solid transparent; border-bottom: 0;
     border-radius: 14px 14px 0 0; padding: 10px 22px 12px; cursor: pointer;
     display: inline-flex; align-items: center; gap: 8px; margin-bottom: -1px; transition: color .15s, background .15s; }
   .tn-tab:hover { color: #256069; background: #EDF9FB; }
   .tn-tab:focus-visible { outline: 2px solid #2E7580; outline-offset: 2px; }
-  .tn-tab.active { color: #256069; font-weight: 600; background: var(--bg); border-color: #E3E6E7; }
-  .tn-tab.active::before { content: ''; position: absolute; top: -1px; inset-inline: -1px; height: 4px;
-    border-radius: 14px 14px 0 0; background: linear-gradient(to right, #6ECBD9 50%, #F9A349 50%); }
+  .tn-tab.active { color: #256069; font-weight: 700; background: var(--bg); border-color: #E3E6E7; }
+
   .tn-tab .car { font-size: 10px; opacity: .7; transition: transform .15s; }
   .tn-item.open .tn-tab .car { transform: rotate(180deg); }
   @media (max-width: 600px) {
     .header { padding: 16px 14px 0 !important; }
-    .hd { gap: 12px; } .hd-logo { height: 72px; }
+    .hd { gap: 12px; flex-wrap: wrap; } .hd-text { flex: 1; min-width: 0; } .hd-logo { height: 64px; margin-bottom: 8px; } .hd-text { padding-bottom: 10px; }
+    .header .hd-title { font-size: 1.15rem; }
+    .top-nav { margin-inline-start: 0; width: 100%; }
     .hd-sub { font-size: .95rem; }
-    .top-nav { margin-top: 12px; gap: 2px; }
+    .top-nav { gap: 2px; }
     .tn-tab { padding: 9px 13px 10px; font-size: .95rem; }
   }
-  .tn-menu { display: none; position: absolute; top: 100%; inset-inline-start: 0; min-width: 220px; background: var(--white);
+  .tn-menu { display: none; position: absolute; top: 100%; inset-inline-end: 0; min-width: 220px; background: var(--white);
     border: 1px solid var(--gray-light); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.08); padding: 6px; margin-top: 6px; }
   .tn-item.open .tn-menu { display: block; }
   .tn-menu button { display: block; width: 100%; text-align: right; font: inherit; font-size: 15px; background: none; border: 0;
@@ -587,8 +589,8 @@
       <h1 class="hd-title">מרחב הניתוחים וההערכה</h1>
       <p class="hd-sub">ניתוחים, דוחות ומשובים של מרכז פסג"ה חדרה</p>
     </div>
+    <nav class="top-nav" id="yearNav"></nav>
   </div>
-  <nav class="top-nav" id="yearNav"></nav>
 </header>
 
 <main class="container" id="mainContent">
