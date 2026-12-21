@@ -101,8 +101,10 @@
     display: inline-flex; align-items: center; gap: 8px; margin-bottom: -1px; transition: color .15s, background .15s; }
   .tn-tab { background: rgba(255,255,255,.55); }
   .tn-tab:hover { color: #256069; background: rgba(255,255,255,.9); }
+  .tn-tab:focus { outline: none; }
   .tn-tab:focus-visible { outline: 2px solid #2E7580; outline-offset: 2px; }
-  .tn-tab.active { color: #256069; font-weight: 700; background: var(--bg); border-color: #E3E6E7; }
+  .tn-tab.active { color: #fff; font-weight: 700; background: #2E7580; border-color: #2E7580; }
+  .tn-tab.active:hover { color: #fff; background: #256069; }
 
   .tn-tab .car { font-size: 10px; opacity: .7; transition: transform .15s; }
   .tn-item.open .tn-tab .car { transform: rotate(180deg); }
@@ -115,14 +117,16 @@
     .top-nav { gap: 2px; }
     .tn-tab { padding: 9px 13px 10px; font-size: .95rem; }
   }
-  .tn-menu { display: none; position: absolute; top: 100%; inset-inline-end: 0; min-width: 220px; background: var(--white);
+  .tn-menu { display: none; position: absolute; top: 100%; right: 50%; transform: translateX(50%); min-width: 100%; width: max-content; background: var(--white);
     border: 1px solid var(--gray-light); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.08); padding: 6px; margin-top: 6px; }
   .tn-item.open .tn-menu { display: block; }
   @media (hover: hover) { .tn-item:hover .tn-menu { display: block; } }
   .tn-menu::before { content: ''; position: absolute; top: -8px; inset-inline: 0; height: 8px; }
   .tn-menu button { display: block; width: 100%; text-align: right; font: inherit; font-size: 15px; background: none; border: 0;
     border-radius: 8px; padding: 9px 12px; cursor: pointer; color: var(--dark); }
-  .tn-menu button:hover, .tn-menu button.active { background: var(--teal-soft); color: #1d7f86; }
+  .tn-menu button { text-align: center; white-space: nowrap; padding: 9px 18px; }
+  .tn-menu button:hover { background: #EDF9FB; color: #256069; }
+  .tn-menu button.active { background: #2E7580; color: #fff; font-weight: 700; }
   .container { padding-top: 28px; }
   .fill-h { font-size: 18px; margin: 28px 0 10px; color: var(--dark); }
   .fill-wrap { overflow-x: auto; background: var(--white); border: 1px solid var(--gray-light); border-radius: 14px; }
