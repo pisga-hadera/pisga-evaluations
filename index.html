@@ -99,12 +99,13 @@
     color: #4A4C4F; background: transparent; border: 1px solid transparent; border-bottom: 0;
     border-radius: 14px 14px 0 0; padding: 10px 22px 12px; cursor: pointer;
     display: inline-flex; align-items: center; gap: 8px; margin-bottom: -1px; transition: color .15s, background .15s; }
-  .tn-tab { background: rgba(255,255,255,.55); }
-  .tn-tab:hover { color: #256069; background: rgba(255,255,255,.9); }
+  .tn-tab { background: transparent; }
+  .tn-tab:hover { color: #256069; background: rgba(255,255,255,.7); }
   .tn-tab:focus { outline: none; }
   .tn-tab:focus-visible { outline: 2px solid #2E7580; outline-offset: 2px; }
-  .tn-tab.active { color: #fff; font-weight: 700; background: #2E7580; border-color: #2E7580; }
-  .tn-tab.active:hover { color: #fff; background: #256069; }
+  .tn-tab.active { color: #256069; font-weight: 700; background: var(--bg); border-color: #DCE7EA;
+    box-shadow: inset 0 3px 0 #6ECBD9; }
+  .tn-tab.active:hover { background: var(--bg); }
 
   .tn-tab .car { font-size: 10px; opacity: .7; transition: transform .15s; }
   .tn-item.open .tn-tab .car { transform: rotate(180deg); }
@@ -126,7 +127,7 @@
     border-radius: 8px; padding: 9px 12px; cursor: pointer; color: var(--dark); }
   .tn-menu button { text-align: center; white-space: nowrap; padding: 9px 18px; }
   .tn-menu button:hover { background: #EDF9FB; color: #256069; }
-  .tn-menu button.active { background: #2E7580; color: #fff; font-weight: 700; }
+  .tn-menu button.active { background: #E3F4F7; color: #256069; font-weight: 700; box-shadow: inset -3px 0 0 #6ECBD9; }
   .container { padding-top: 28px; }
   .fill-h { font-size: 18px; margin: 28px 0 10px; color: var(--dark); }
   .fill-wrap { overflow-x: auto; background: var(--white); border: 1px solid var(--gray-light); border-radius: 14px; }
