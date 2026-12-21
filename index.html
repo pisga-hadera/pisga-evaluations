@@ -82,17 +82,23 @@
     margin: 24px auto 0; border-radius: 2px;
   }
   .container { max-width: 1200px; margin: 0 auto; padding: 60px 20px 120px; }
-  .layout { display: flex; gap: 32px; max-width: 1440px; margin: 0 auto; padding: 0 20px; align-items: flex-start; }
-  .layout .container { flex: 1; min-width: 0; margin: 0; padding-left: 0; padding-right: 0; }
-  .year-nav { position: sticky; top: 24px; margin-top: 60px; width: 210px; flex-shrink: 0; background: var(--white);
-    border: 1px solid var(--gray-light); border-radius: 16px; padding: 18px 14px; }
-  .year-nav h4 { font-size: 13px; color: var(--gray); font-weight: 600; margin: 0 6px 8px; }
-  .year-nav .yn-sep { border-top: 1px solid var(--gray-light); margin: 14px 4px; }
-  .year-nav button { display: flex; justify-content: space-between; align-items: center; width: 100%; text-align: right;
-    font: inherit; font-size: 15px; background: none; border: 0; border-radius: 10px; padding: 10px 12px; cursor: pointer; color: var(--dark); }
-  .year-nav button:hover { background: var(--teal-soft); }
-  .year-nav button.active { background: var(--teal-soft); color: #1d7f86; font-weight: 700; }
-  .year-nav .yn-count { font-size: 12px; color: var(--gray); background: var(--bg); border-radius: 10px; padding: 1px 8px; }
+  /* תפריט עליון: לשוניות הפוכות שיורדות מתחתית הכותרת */
+  .top-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; padding: 0 16px;
+    background: var(--white); border-bottom: 1px solid var(--gray-light); position: relative; z-index: 20; margin-top: -1px; }
+  .tn-item { position: relative; }
+  .tn-tab { font: inherit; font-size: 15px; font-weight: 600; color: var(--gray); background: var(--bg);
+    border: 1px solid var(--gray-light); border-top: 0; border-radius: 0 0 14px 14px; padding: 9px 20px 11px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px; margin-bottom: -1px; transition: all .15s; }
+  .tn-tab:hover { color: #1d7f86; background: var(--teal-soft); }
+  .tn-tab.active { color: #fff; background: linear-gradient(135deg, #2E7580, var(--teal)); border-color: transparent; }
+  .tn-tab .car { font-size: 11px; opacity: .8; }
+  .tn-menu { display: none; position: absolute; top: 100%; right: 0; min-width: 220px; background: var(--white);
+    border: 1px solid var(--gray-light); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.08); padding: 6px; margin-top: 6px; }
+  .tn-item.open .tn-menu { display: block; }
+  .tn-menu button { display: block; width: 100%; text-align: right; font: inherit; font-size: 15px; background: none; border: 0;
+    border-radius: 8px; padding: 9px 12px; cursor: pointer; color: var(--dark); }
+  .tn-menu button:hover, .tn-menu button.active { background: var(--teal-soft); color: #1d7f86; }
+  .container { padding-top: 44px; }
   .fill-h { font-size: 18px; margin: 28px 0 10px; color: var(--dark); }
   .fill-wrap { overflow-x: auto; background: var(--white); border: 1px solid var(--gray-light); border-radius: 14px; }
   .fill-table { width: 100%; border-collapse: collapse; font-size: 15px; }
@@ -100,6 +106,7 @@
   .fill-table td { padding: 10px 14px; border-top: 1px solid var(--gray-light); vertical-align: middle; }
   .fill-course { font-weight: 600; min-width: 220px; }
   .fill-num { white-space: nowrap; }
+  .fill-table td:nth-child(2) { white-space: nowrap; }
   .fill-muted { color: var(--gray); font-size: 13px; }
   .fill-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-left: 6px; vertical-align: middle; }
   .fill-dot.g { background: #10B981; } .fill-dot.y { background: #F5B301; } .fill-dot.r { background: #EF4444; } .fill-dot.n { background: #D1D5DB; }
@@ -116,13 +123,7 @@
   .fill-msg { font-size: 12px; } .fill-msg.ok { color: #1E6B34; } .fill-msg.err { color: #B91C1C; }
   .fill-foot { color: var(--gray); font-size: 13px; margin-top: 14px; }
   .archive-note { background: var(--orange-soft); color: #9a5b0c; border-radius: 12px; padding: 10px 16px; margin-bottom: 20px; font-size: 14px; }
-  @media (max-width: 860px) {
-    .layout { flex-direction: column; gap: 0; }
-    .year-nav { position: static; width: 100%; margin-top: 24px; display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; }
-    .year-nav h4, .year-nav .yn-sep { display: none; }
-    .year-nav button { width: auto; gap: 8px; }
-    .layout .container { padding-top: 30px; }
-  }
+  @media (max-width: 600px) { .tn-tab { padding: 8px 12px 10px; font-size: 14px; } }
 
   .section-title {
     font-size: 1.75rem; font-weight: 700; color: var(--dark);
@@ -569,16 +570,14 @@
     <div class="divider-line"></div>
   </div>
 </header>
+<nav class="top-nav" id="yearNav"></nav>
 
-<div class="layout">
-<aside class="year-nav" id="yearNav"></aside>
 <main class="container" id="mainContent">
   <div class="loading-state">
     <div class="loading-spinner"></div>
     <p>טוען...</p>
   </div>
 </main>
-</div>
 
 <button class="admin-toggle" id="adminToggle" onclick="handleAdminClick()">
   <span id="adminIcon">🔒</span>
@@ -798,29 +797,42 @@
     (data.categories || []).forEach(c => ys.add(catYear(c)));
     return Array.from(ys).sort((a, b) => b - a);
   }
+  // נושאי "מילוי משובים" – כרגע אחד; נושא חדש נוסף כאן
+  const FILL_TOPICS = [{ id: 'mid', title: 'משוב אמצע הדרך', file: 'fill-status.json' }];
+  let currentFill = '';
   function renderYearNav() {
     const nav = document.getElementById('yearNav');
     if (!nav) return;
-    const count = y => (data.categories || []).filter(c => catYear(c) === y).length;
-    const btn = (y, label) => `<button class="${y === currentYear && currentView !== 'fill' ? 'active' : ''}" onclick="selectYear(${y})">
-      <span>${label}</span><span class="yn-count">${count(y)}</span></button>`;
     const archive = yearsList().filter(y => y !== CURRENT_YEAR);
-    nav.innerHTML = `<h4>השנה</h4>${btn(CURRENT_YEAR, yearName(CURRENT_YEAR))}` +
-      `<button class="${currentView === 'fill' ? 'active' : ''}" onclick="showFill()"><span>מילוי משובים</span><span class="yn-count">●</span></button>` +
-      (archive.length ? `<div class="yn-sep"></div><h4>ארכיון</h4>` + archive.map(y => btn(y, yearName(y))).join('') : '');
+    const isHome = currentView !== 'fill' && currentYear === CURRENT_YEAR;
+    const isArch = currentView !== 'fill' && currentYear !== CURRENT_YEAR;
+    nav.innerHTML =
+      `<div class="tn-item"><button class="tn-tab ${isHome ? 'active' : ''}" onclick="selectYear(${CURRENT_YEAR})">${yearName(CURRENT_YEAR)}</button></div>` +
+      `<div class="tn-item"><button class="tn-tab ${currentView === 'fill' ? 'active' : ''}" onclick="toggleMenu(event, this)">מילוי משובים <span class="car">▾</span></button>
+        <div class="tn-menu">${FILL_TOPICS.map(t => `<button class="${currentFill === t.id ? 'active' : ''}" onclick="showFill('${t.id}')">${t.title}</button>`).join('')}</div></div>` +
+      (archive.length ? `<div class="tn-item"><button class="tn-tab ${isArch ? 'active' : ''}" onclick="toggleMenu(event, this)">ארכיון <span class="car">▾</span></button>
+        <div class="tn-menu">${archive.map(y => `<button class="${isArch && currentYear === y ? 'active' : ''}" onclick="selectYear(${y})">${yearName(y)}</button>`).join('')}</div></div>` : '');
   }
-  async function showFill() {
-    currentView = 'fill';
-    window.location.hash = 'fill';
+  function toggleMenu(e, btn) {
+    e.stopPropagation();
+    const item = btn.parentNode, open = item.classList.contains('open');
+    document.querySelectorAll('.tn-item.open').forEach(x => x.classList.remove('open'));
+    if (!open) item.classList.add('open');
+  }
+  document.addEventListener('click', () => document.querySelectorAll('.tn-item.open').forEach(x => x.classList.remove('open')));
+  async function showFill(topicId) {
+    const topic = FILL_TOPICS.find(t => t.id === topicId) || FILL_TOPICS[0];
+    currentView = 'fill'; currentFill = topic.id;
+    window.location.hash = 'fill-' + topic.id;
     renderYearNav();
     const main = document.getElementById('mainContent');
-    main.innerHTML = `<h2 class="section-title">מילוי משובים · ${yearName(CURRENT_YEAR)}</h2>
+    main.innerHTML = `<h2 class="section-title">מילוי משובים · ${topic.title} · ${yearName(CURRENT_YEAR)}</h2>
       <p class="section-desc">שאלון אמצע הדרך (מפגש 5): כמה מהמשתתפים ענו בכל השתלמות, ומה מצב הדוח</p>
       <div id="fillBox"><div class="loading-state"><div class="loading-spinner"></div><p>טוען...</p></div></div>`;
     window.scrollTo({ top: 0, behavior: 'smooth' });
     let d;
     try {
-      const r = await fetch(`https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/main/fill-status.json?t=${Date.now()}`);
+      const r = await fetch(`https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/main/${topic.file}?t=${Date.now()}`);
       if (!r.ok) throw new Error(r.status);
       d = await r.json();
     } catch (e) {
@@ -874,7 +886,7 @@
   }
 
   function selectYear(y) {
-    currentYear = y;
+    currentYear = y; currentView = 'home'; currentFill = '';
     window.location.hash = y === CURRENT_YEAR ? '' : 'year-' + y;
     renderHome();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1597,7 +1609,7 @@
 
   window.addEventListener('hashchange', () => {
     const hash = decodeURIComponent(window.location.hash.replace('#', ''));
-    if (hash === 'fill') { if (currentView !== 'fill') showFill(); return; }
+    if (hash.indexOf('fill') === 0) { const t = hash.replace(/^fill-?/, ''); if (currentView !== 'fill' || currentFill !== t) showFill(t); return; }
     const cat = hash && data.categories.find(c => c.id === hash);
     if (cat) { currentYear = catYear(cat); renderYearNav(); showCategory(hash); }
     else { const m = hash.match(/^year-(\d+)$/); currentYear = m ? Number(m[1]) : CURRENT_YEAR; renderHome(); }
@@ -1608,7 +1620,7 @@
     if (isAdmin()) document.body.classList.add('admin-mode');
     await fetchData();
     const hash = decodeURIComponent(window.location.hash.replace('#', ''));
-    if (hash === 'fill') { if (currentView !== 'fill') showFill(); return; }
+    if (hash.indexOf('fill') === 0) { const t = hash.replace(/^fill-?/, ''); if (currentView !== 'fill' || currentFill !== t) showFill(t); return; }
     const cat = hash && data.categories.find(c => c.id === hash);
     if (cat) { currentYear = catYear(cat); renderYearNav(); showCategory(hash); }
     else { const m = hash.match(/^year-(\d+)$/); currentYear = m ? Number(m[1]) : CURRENT_YEAR; renderHome(); }
