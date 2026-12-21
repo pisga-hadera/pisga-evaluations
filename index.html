@@ -107,6 +107,8 @@
   .fill-st.done { background: #D7F0DD; color: #1E6B34; text-decoration: none; font-weight: 700; }
   .fill-st.prep, .fill-st.collect { background: var(--teal-soft); color: #1d7f86; }
   .fill-st.none, .fill-st.few { background: #FDE7D0; color: #8A4F08; }
+  .fill-edit { display: inline-block; background: #2E7580; color: #fff; text-decoration: none; font-weight: 700; padding: 9px 18px; border-radius: 10px; margin-top: 6px; }
+  .fill-edit span { font-weight: 400; font-size: 13px; opacity: .85; }
   .fill-foot { color: var(--gray); font-size: 13px; margin-top: 14px; }
   .archive-note { background: var(--orange-soft); color: #9a5b0c; border-radius: 12px; padding: 10px 16px; margin-bottom: 20px; font-size: 14px; }
   @media (max-width: 860px) {
@@ -841,6 +843,7 @@
       <div class="fill-wrap"><table class="fill-table"><thead><tr><th>השתלמות</th><th>רכז/ת</th><th>מפגש 5</th><th>ענו</th><th>מצב</th></tr></thead>
       <tbody>${rows(list)}</tbody></table></div>` : '';
     document.getElementById('fillBox').innerHTML =
+      (d.editUrl ? `<a class="fill-edit" href="${escapeHtml(d.editUrl)}" target="_blank" rel="noopener">✏️ עדכון מספר משתתפים <span>(לצוות פסג"ה, בכניסה עם חשבון pisgah.org.il)</span></a>` : '') +
       table('המפגש החמישי כבר התקיים', past) + table('מפגשים קרובים', next) +
       `<p class="fill-foot"><span class="fill-dot g"></span>70% ומעלה <span class="fill-dot y"></span>50%–70% <span class="fill-dot r"></span>פחות מ-50% · דוח נבנה כשמולאו 7 משובים לפחות · עודכן: ${escapeHtml(d.updated || '')}</p>`;
   }
