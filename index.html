@@ -118,6 +118,8 @@
   .tn-menu { display: none; position: absolute; top: 100%; inset-inline-end: 0; min-width: 220px; background: var(--white);
     border: 1px solid var(--gray-light); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.08); padding: 6px; margin-top: 6px; }
   .tn-item.open .tn-menu { display: block; }
+  @media (hover: hover) { .tn-item:hover .tn-menu { display: block; } }
+  .tn-menu::before { content: ''; position: absolute; top: -8px; inset-inline: 0; height: 8px; }
   .tn-menu button { display: block; width: 100%; text-align: right; font: inherit; font-size: 15px; background: none; border: 0;
     border-radius: 8px; padding: 9px 12px; cursor: pointer; color: var(--dark); }
   .tn-menu button:hover, .tn-menu button.active { background: var(--teal-soft); color: #1d7f86; }
@@ -832,7 +834,7 @@
     const isArch = currentView !== 'fill' && currentYear !== CURRENT_YEAR;
     nav.innerHTML =
       `<div class="tn-item"><button class="tn-tab ${isHome ? 'active' : ''}" onclick="selectYear(${CURRENT_YEAR})">${yearName(CURRENT_YEAR)}</button></div>` +
-      `<div class="tn-item"><button class="tn-tab ${currentView === 'fill' ? 'active' : ''}" onclick="toggleMenu(event, this)">מילוי משובים <span class="car">▾</span></button>
+      `<div class="tn-item"><button class="tn-tab ${currentView === 'fill' ? 'active' : ''}" onclick="showFill(currentFill || FILL_TOPICS[0].id)">מילוי משובים <span class="car" onclick="toggleMenu(event, this.parentNode)">▾</span></button>
         <div class="tn-menu">${FILL_TOPICS.map(t => `<button class="${currentFill === t.id ? 'active' : ''}" onclick="showFill('${t.id}')">${t.title}</button>`).join('')}</div></div>` +
       (archive.length ? `<div class="tn-item"><button class="tn-tab ${isArch ? 'active' : ''}" onclick="toggleMenu(event, this)">ארכיון <span class="car">▾</span></button>
         <div class="tn-menu">${archive.map(y => `<button class="${isArch && currentYear === y ? 'active' : ''}" onclick="selectYear(${y})">${yearName(y)}</button>`).join('')}</div></div>` : '');
