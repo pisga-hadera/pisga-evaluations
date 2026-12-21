@@ -32,6 +32,7 @@ h2{color:#256069;font-size:20px;margin:0 0 12px} h3{font-size:16px;margin:18px 0
 .ic{vertical-align:-3px;margin-left:4px} h2 .ic{color:#F9A349} .kpi .ic{display:block;margin:0 auto 4px}
 .nav{position:sticky;top:0;z-index:5;background:#fff;display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;border-bottom:1px solid #e3e6e8;box-shadow:0 2px 6px rgba(0,0,0,.06)} .nav a{color:#256069;text-decoration:none;font-size:14px;font-weight:bold;padding:5px 12px;border-radius:16px;background:#EDF4F5} .nav a:hover{background:#2E7580;color:#fff} .sec{scroll-margin-top:64px} html{scroll-behavior:smooth}
 .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px} .mi{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:8px 14px;min-width:120px} .mi span{display:block;font-size:13px;color:#cfe9ec;margin-bottom:2px} .mi b{font-size:17px;color:#fff}
+.lowfill{background:#FEF3E2;color:#8a4f08;border-right:4px solid #F39C2C;border-radius:8px;padding:10px 14px;margin:14px 0 4px;font-size:15px;font-weight:bold} .lowfill:empty{display:none}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .box{border-radius:10px;padding:14px 18px} .box.g{background:#E8F4F1} .box.y{background:#FFF8E1} .box.o{background:#FDF3E7}
 .box h3{margin-top:0} ul{margin:0;padding:0 20px 0 0} li{margin:0 0 6px}
@@ -61,10 +62,11 @@ blockquote{margin:0 0 10px;padding:10px 14px;background:#F7F8F8;border-radius:8p
 <nav class="nav"><a href="#domains">תמונת מצב</a><a href="#chart">התשובות לכל היגד</a><a href="#mentor">על המנחה</a><a href="#highlights">מה בולט</a><a href="#insights">תובנות</a><a href="#recs">המלצות</a></nav>
 <div class="card">
 <div class="kpis">
-<div class="kpi"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E7580" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.85"/></svg><div class="v">45%</div><div class="l">ענו על השאלון (10 מתוך 22)</div></div>
+<div class="kpi"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E7580" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.85"/></svg><div class="v" data-f="kpi-v">45%</div><div class="l" data-f="kpi-l">ענו על השאלון (10 מתוך 22)</div></div>
 <div class="kpi"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E7580" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="17" r="1"/><circle cx="7" cy="7" r="1"/><path d="M6 18L18 6"/></svg><div class="v">64%</div><div class="l">הסכמה כוללת (4–5 בסולם)</div></div>
 <div class="kpi"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E7580" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5L5 7l2.5-2.5M3.5 11.5L5 13l2.5-2.5M3.5 17.5L5 19l2.5-2.5M11 6h9M11 12h9M11 18h9"/></svg><div class="v">4 מתוך 19</div><div class="l">היגדים שבהם 90% ומעלה ענו 4–5</div></div>
 </div>
+<div class="lowfill" data-f="lowfill">שימו לב: הניתוח מסתמך על 10 משובים בלבד, שכן ענו רק 10 מתוך 22 משתתפים (45%).</div>
 <p>התמונה מעורבת. המשתלמים מעריכים מאוד את התקשורת עם המנחה, את בדיקת ההבנה ואת איסוף המשוב, ואת העמידה בזמנים. במשובים המילוליים רבים כתבו שהקורס מעניין ומעשיר. מנגד, שלושה משתלמים מצפים לחיבור ישיר יותר לתוכנית הלימודים החדשה ולכלים מעשיים לכיתה, ובטכנופדגוגיה, בלמידת עמיתים ובמשימות ברמות שונות ההסכמה נמוכה.</p>
 </div>
 
