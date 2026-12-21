@@ -1,6 +1,30 @@
 {
   "categories": [
     {
+      "id": "mid-tashpaz",
+      "title": "משוב אמצע הדרך – תשפ\"ז",
+      "desc": "שאלון אמצע הדרך שמולא במפגש החמישי: ניתוח כמותי לפי תחומי המחוון וניתוח תמטי של המשובים המילוליים",
+      "icon": "chart",
+      "items": [
+        {
+          "id": 1,
+          "title": "עדכון תוכנית הלימודים במתמטיקה בחטיבות הביניים",
+          "desc": "מנחה: הילי איידלין לוי\nפתרון למידה 201138",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/mid-tashpaz-13.html",
+          "icon": "bars",
+          "createdAt": 1797850740895
+        },
+        {
+          "id": 2,
+          "title": "ניהול ועבודת צוות – גננות מנשה",
+          "desc": "מנחה: עפרי בשן",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/mid-tashpaz-30.html",
+          "icon": "bars",
+          "createdAt": 1797850740895
+        }
+      ]
+    },
+    {
       "id": "district-survey",
       "title": "ניתוח שאלון מחוזי",
       "desc": "דוחות משוב וניתוחים של שאלונים שהועברו לרכזים ובעלי תפקידים במחוז",
@@ -10,7 +34,7 @@
           "id": 28,
           "title": "הוראת המתמטיקה למורי ה' ו'",
           "desc": "מנחה: גילת נשר",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1782906909855.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1782906909855.html",
           "icon": "graduation",
           "createdAt": "2026-07-01T11:55:13.068Z"
         },
@@ -18,7 +42,7 @@
           "id": 27,
           "title": "רכזים חברתיים כמעצב קהילת שייכות",
           "desc": "מנחה: רינת תמיר",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1781065865770.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1781065865770.html",
           "icon": "graduation",
           "createdAt": "2026-06-10T04:31:07.414Z"
         },
@@ -26,7 +50,7 @@
           "id": 26,
           "title": "רכז הכלה והשתלבות שנה ב'",
           "desc": "מנחות: מנחות: חוה בלומנפלד ורויטל זורח",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1781065653707.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1781065653707.html",
           "icon": "graduation",
           "createdAt": "2026-06-10T04:26:03.489Z"
         },
@@ -34,7 +58,7 @@
           "id": 25,
           "title": "אשכול גנים חדרה קדם יסודי",
           "desc": "מנחה:  הדס חי",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1781065354108.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1781065354108.html",
           "icon": "graduation",
           "createdAt": "2026-06-10T04:22:35.645Z"
         },
@@ -42,7 +66,7 @@
           "id": 24,
           "title": "הבעה רגשית בצילום, בקנבה ובינה מלאכותית",
           "desc": "מנחה: דנה בירן",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1780917292744.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1780917292744.html",
           "icon": "graduation",
           "createdAt": "2026-06-08T11:14:54.411Z"
         },
@@ -50,7 +74,7 @@
           "id": 23,
           "title": "גנים מכילים אינקלו",
           "desc": "מנחות: ד\"ר נעמה צורן ויעל מימון",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1780917164188.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1780917164188.html",
           "icon": "graduation",
           "createdAt": "2026-06-08T11:12:45.849Z"
         },
@@ -59,153 +83,153 @@
           "title": "רכזות חינוך לשוני",
           "desc": "מנחה: מרים אל גביש",
           "icon": "graduation",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1779267377989.html"
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1779267377989.html"
         },
         {
           "id": 2,
           "title": "בתי ספר המכילים",
           "desc": "מנחה: ד\"ר טלי גור",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1779267395446.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1779267395446.html",
           "icon": "graduation"
         },
         {
           "id": 3,
           "title": "נוירו פדגוגיה בשדה החינוך",
           "desc": "ד\"ר אורנה חורי",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1779267467910.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1779267467910.html",
           "icon": "graduation"
         },
         {
           "id": 4,
           "title": "שורשי עמי",
           "desc": "מנחה: דודו מואטי",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1779961187996.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1779961187996.html",
           "icon": "graduation"
         },
         {
           "id": 5,
           "title": "צומחים מחדש בכיתות א' ב'",
           "desc": "מנחה: רוית רוזה שמאי",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1779267526097.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1779267526097.html",
           "icon": "graduation"
         },
         {
           "id": 6,
           "title": "המורה כתומך רגשי - באמצעות כלים מעולם ה-CBT",
           "desc": "מנחה: אורן זך",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1779267582998.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1779267582998.html",
           "icon": "graduation"
         },
         {
           "id": 7,
           "title": "צומחים מחדש בכיתות ג' למורי מחוז חיפה",
           "desc": "מנחה: רונית דייני",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1779267640166.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1779267640166.html",
           "icon": "graduation"
         },
         {
           "id": 8,
           "title": "We Talk - הכלה ושייכות",
           "desc": "מנחה: דורלי רוזנשטיין",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1779267717407.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1779267717407.html",
           "icon": "graduation"
         },
         {
           "id": 9,
           "title": "הוראת המתמטיקה למורי א' ב'",
           "desc": "מנחות : מירב אמסלם וצופיה קלר",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1779267754631.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1779267754631.html",
           "icon": "graduation"
         },
         {
           "id": 10,
           "title": "השתלמות PLC professional Learning Community",
           "desc": "מנחה: גיהן ג'זמאוי",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1779267801447.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1779267801447.html",
           "icon": "graduation"
         },
         {
           "id": 11,
           "title": "להפוך לקשת   שפה ואוריינות בגן",
           "desc": "מנחה: שירלי בר",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1779267863175.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1779267863175.html",
           "icon": "graduation"
         },
         {
           "id": 12,
           "title": "מתמטיקה   ללמוד וללמד יחד את שאלון 572",
           "desc": "מנחה: רנת אתר",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1779268023327.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1779268023327.html",
           "icon": "graduation"
         },
         {
           "id": 13,
           "title": "עברית השקפה נוספת",
           "desc": "מנחה: נורית גנץ",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1779268212456.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1779268212456.html",
           "icon": "graduation"
         },
         {
           "id": 14,
           "title": "עצמאים בשטח",
           "desc": "מנחה: ד\"ר פסיה קרולינסקי וגלית סידיצקי",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1779268312112.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1779268312112.html",
           "icon": "graduation"
         },
         {
           "id": 15,
           "title": "פיתוח מקצועי למנהלי מתי''א",
           "desc": "מנחה: שגיב ברששת",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1779882716843.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1779882716843.html",
           "icon": "graduation"
         },
         {
           "id": 16,
           "title": "ארצי   פיתוח מקצועי למנהלי מתי''א תשפ''ו",
           "desc": "מנחה: שגיב ברששת",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1780916527918.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1780916527918.html",
           "icon": "graduation"
         },
         {
           "id": 17,
           "title": "בינה בכיתה  שילוב בינה מלאכותית בגישה יזמית וחשיבת עתיד",
           "desc": "מנחה: לימור ליבוביץ",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1780565242614.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1780565242614.html",
           "icon": "graduation"
         },
         {
           "id": 18,
           "title": "הוראת אזרחות ללומד המאתגר  מגזר יהודי.xlsx",
           "desc": "מנחה: יאיר פידל",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1780568247914.xlsx",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1780568247914.xlsx",
           "icon": "graduation"
         },
         {
           "id": 19,
           "title": "בתי ספר מכילים  בסיסי הכלה    פתוח לכלל המורים",
           "desc": "מנחה: קוצ'רוב נטלי- עמותת אינקלו",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1780571906702.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1780571906702.html",
           "icon": "graduation"
         },
         {
           "id": 20,
           "title": "מה בוער ! כל מה שמאתגר מורה",
           "desc": "ממחה: אביחי בן לאה",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1780572982093.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1780572982093.html",
           "icon": "graduation"
         },
         {
           "id": 21,
           "title": "אשכול אור עקיבא קדם יסודי",
           "desc": "מנחה: רויטל זילברמן",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1780914312542.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1780914312542.html",
           "icon": "graduation"
         },
         {
           "id": 22,
           "title": "בינה מלאכותית בגן הילדים",
           "desc": "",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1780914599680.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1780914599680.html",
           "icon": "graduation"
         }
       ]
@@ -220,7 +244,7 @@
           "id": 12,
           "title": "הוגנות בחינוך בעולם משתנה - הרב תחומי לאומנויות ומדעים",
           "desc": "מנחה: לימור לופו ולנסקי",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1781511559446.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1781511559446.html",
           "icon": "bars",
           "createdAt": "2026-06-10T12:18:10.237Z"
         },
@@ -228,7 +252,7 @@
           "id": 11,
           "title": "הוראה דיפרנציאלית - אורט שחר פרדס חנה כרכור",
           "desc": "מנחה: אביחי בן לאה",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1781511591885.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1781511591885.html",
           "icon": "bars",
           "createdAt": "2026-06-10T12:10:49.505Z"
         },
@@ -236,7 +260,7 @@
           "id": 10,
           "title": "הוראה דיפרנציאלית - תיכון חדרה",
           "desc": "מנחה: אביחי בן לאה",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1781511607005.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1781511607005.html",
           "icon": "bars",
           "createdAt": "2026-06-10T12:08:32.610Z"
         },
@@ -244,7 +268,7 @@
           "id": 9,
           "title": "טיפול בהתנגדויות  - ישיבה תיכונית פרדס חנה",
           "desc": "מנחה: אביחי בן לאה",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1781511685469.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1781511685469.html",
           "icon": "bars",
           "createdAt": "2026-06-10T12:06:15.100Z"
         },
@@ -252,7 +276,7 @@
           "id": 8,
           "title": "כלי ויסות רגשי בניהול - אורט שחר",
           "desc": "מנחים: אריאלה וארי",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1781511701709.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1781511701709.html",
           "icon": "bars",
           "createdAt": "2026-06-10T12:03:21.112Z"
         },
@@ -260,7 +284,7 @@
           "id": 7,
           "title": "כלי ויסות רגשי בניהול כיתה - אורט חקלאי  פרדס חנה כרכור",
           "desc": "מנחים: אריאלה וארי",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1781511725797.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1781511725797.html",
           "icon": "bars",
           "createdAt": "2026-06-10T11:22:31.496Z"
         },
@@ -268,7 +292,7 @@
           "id": 6,
           "title": "כלי ויסות רגשי בניהול כיתה - תיכון חדש בית אליעזר",
           "desc": "מנחים: אריאלה וארי",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1781511635621.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1781511635621.html",
           "icon": "bars",
           "createdAt": "2026-06-10T11:19:50.280Z"
         },
@@ -276,7 +300,7 @@
           "id": 5,
           "title": "בינה מלאכותית בהוראה - בית ספר חופים",
           "desc": "מנחה: אלעד פרל",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1781511753397.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1781511753397.html",
           "icon": "bars",
           "createdAt": "2026-06-10T08:50:55.398Z"
         },
@@ -284,21 +308,21 @@
           "id": 1,
           "title": "פודקאסט בשירות הפדגוגיה",
           "desc": "מנחה: מיכל אבן",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1781511820005.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1781511820005.html",
           "icon": "bars"
         },
         {
           "id": 2,
           "title": "בינה מלאכותית בהוראה - מדריכי הדרך החדשה",
           "desc": "מנחה: שירה רוט זליקוביץ",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1781511881501.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1781511881501.html",
           "icon": "bars"
         },
         {
           "id": 4,
           "title": "הוראה דיפרנציאלית",
           "desc": "מנחה: אביחי בן לאה\nמשתתפים: אורט שחר פרדס חנה כרכור",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/report_1781511921245.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/report_1781511921245.html",
           "icon": "bars"
         }
       ]
@@ -313,7 +337,7 @@
           "id": 1,
           "title": "כנס מנהלות פדגוגיה",
           "desc": "",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/Report.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/Report.html",
           "icon": "clipboard"
         }
       ]
@@ -385,7 +409,7 @@
           "id": 1,
           "title": "הערכת תהליכים תשפ\"ו",
           "desc": "",
-          "link": "https://shirazel.github.io/pisga-evaluations/reports/presentation3.html",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/presentation3.html",
           "icon": "archive"
         }
       ]
