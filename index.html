@@ -78,6 +78,26 @@
     margin: 24px auto 0; border-radius: 2px;
   }
   .container { max-width: 1200px; margin: 0 auto; padding: 60px 20px 120px; }
+  .layout { display: flex; gap: 32px; max-width: 1440px; margin: 0 auto; padding: 0 20px; align-items: flex-start; }
+  .layout .container { flex: 1; min-width: 0; margin: 0; padding-left: 0; padding-right: 0; }
+  .year-nav { position: sticky; top: 24px; margin-top: 60px; width: 210px; flex-shrink: 0; background: var(--white);
+    border: 1px solid var(--gray-light); border-radius: 16px; padding: 18px 14px; }
+  .year-nav h4 { font-size: 13px; color: var(--gray); font-weight: 600; margin: 0 6px 8px; }
+  .year-nav .yn-sep { border-top: 1px solid var(--gray-light); margin: 14px 4px; }
+  .year-nav button { display: flex; justify-content: space-between; align-items: center; width: 100%; text-align: right;
+    font: inherit; font-size: 15px; background: none; border: 0; border-radius: 10px; padding: 10px 12px; cursor: pointer; color: var(--dark); }
+  .year-nav button:hover { background: var(--teal-soft); }
+  .year-nav button.active { background: var(--teal-soft); color: #1d7f86; font-weight: 700; }
+  .year-nav .yn-count { font-size: 12px; color: var(--gray); background: var(--bg); border-radius: 10px; padding: 1px 8px; }
+  .archive-note { background: var(--orange-soft); color: #9a5b0c; border-radius: 12px; padding: 10px 16px; margin-bottom: 20px; font-size: 14px; }
+  @media (max-width: 860px) {
+    .layout { flex-direction: column; gap: 0; }
+    .year-nav { position: static; width: 100%; margin-top: 24px; display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; }
+    .year-nav h4, .year-nav .yn-sep { display: none; }
+    .year-nav button { width: auto; gap: 8px; }
+    .layout .container { padding-top: 30px; }
+  }
+
   .section-title {
     font-size: 1.75rem; font-weight: 700; color: var(--dark);
     display: flex; align-items: center; gap: 12px; margin-bottom: 8px;
@@ -524,12 +544,15 @@
   </div>
 </header>
 
+<div class="layout">
+<aside class="year-nav" id="yearNav"></aside>
 <main class="container" id="mainContent">
   <div class="loading-state">
     <div class="loading-spinner"></div>
     <p>טוען...</p>
   </div>
 </main>
+</div>
 
 <button class="admin-toggle" id="adminToggle" onclick="handleAdminClick()">
   <span id="adminIcon">🔒</span>
@@ -584,6 +607,10 @@
     <div class="form-group">
       <label for="catDesc">תיאור קצר</label>
       <textarea id="catDesc" placeholder="תיאור קצר על הקטגוריה..."></textarea>
+    </div>
+    <div class="form-group">
+      <label for="catYear">שנת לימודים</label>
+      <select id="catYear"></select>
     </div>
     <div class="form-group">
       <label>אייקון</label>
@@ -733,6 +760,34 @@
   };
 
   let data = { categories: [] };
+  // שנות לימודים: קטגוריה בלי שנה שייכת לתשפ"ו
+  const CURRENT_YEAR = 5787;
+  const YEAR_NAMES = { 5786: 'תשפ"ו', 5787: 'תשפ"ז', 5788: 'תשפ"ח', 5789: 'תשפ"ט' };
+  const DEFAULT_OLD_YEAR = 5786;
+  let currentYear = CURRENT_YEAR;
+  function catYear(cat) { return Number(cat.year) || DEFAULT_OLD_YEAR; }
+  function yearName(y) { return YEAR_NAMES[y] || String(y); }
+  function yearsList() {
+    const ys = new Set([CURRENT_YEAR]);
+    (data.categories || []).forEach(c => ys.add(catYear(c)));
+    return Array.from(ys).sort((a, b) => b - a);
+  }
+  function renderYearNav() {
+    const nav = document.getElementById('yearNav');
+    if (!nav) return;
+    const count = y => (data.categories || []).filter(c => catYear(c) === y).length;
+    const btn = (y, label) => `<button class="${y === currentYear ? 'active' : ''}" onclick="selectYear(${y})">
+      <span>${label}</span><span class="yn-count">${count(y)}</span></button>`;
+    const archive = yearsList().filter(y => y !== CURRENT_YEAR);
+    nav.innerHTML = `<h4>השנה</h4>${btn(CURRENT_YEAR, yearName(CURRENT_YEAR))}` +
+      (archive.length ? `<div class="yn-sep"></div><h4>ארכיון</h4>` + archive.map(y => btn(y, yearName(y))).join('') : '');
+  }
+  function selectYear(y) {
+    currentYear = y;
+    window.location.hash = y === CURRENT_YEAR ? '' : 'year-' + y;
+    renderHome();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
   let editingCategoryId = null;
   let editingItem = null;
   let currentItemCategoryId = null;
@@ -865,23 +920,27 @@
 
   function renderHome() {
     currentView = 'home';
+    renderYearNav();
+    const isArchive = currentYear !== CURRENT_YEAR;
+    const yearCats = (data.categories || []).filter(c => catYear(c) === currentYear);
     const main = document.getElementById('mainContent');
     main.innerHTML = `
       <div class="admin-banner">
         🔓 <strong>מצב מנהלת פעיל</strong> · השינויים שלך נשמרים ל-GitHub ומופיעים לכולם מיד
         <span class="sync-status" id="syncStatus"></span>
       </div>
-      <h2 class="section-title">תחומי הערכה</h2>
+      ${isArchive ? `<div class="archive-note">ארכיון ${yearName(currentYear)} · הניתוחים של השנה הנוכחית נמצאים תחת ${yearName(CURRENT_YEAR)}</div>` : ''}
+      <h2 class="section-title">תחומי הערכה · ${yearName(currentYear)}</h2>
       <p class="section-desc">בחרי קטגוריה כדי לראות את כל הניתוחים בתחום</p>
       <div class="categories-grid" id="categoriesGrid"></div>
     `;
     const grid = document.getElementById('categoriesGrid');
-    if (!data.categories || data.categories.length === 0) {
+    if (yearCats.length === 0) {
       if (!isAdmin()) {
         grid.innerHTML = `<div class="empty-state"><div class="icon">📭</div><p>אין עדיין קטגוריות</p></div>`;
       }
     } else {
-      data.categories.forEach((cat, index) => {
+      yearCats.forEach((cat, index) => {
         const count = cat.items ? cat.items.length : 0;
         const countText = count === 0 ? 'אין ניתוחים' : count === 1 ? 'ניתוח אחד' : `${count} ניתוחים`;
         const btn = document.createElement('button');
@@ -1027,7 +1086,7 @@
     if (input) input.focus();
   }
 
-  function goHome() { window.location.hash = ''; renderHome(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function goHome() { selectYear(currentYear); }
   function refreshView() { if (currentView === 'home') renderHome(); else showCategory(currentView); }
 
   function openAddCategoryModal() {
@@ -1036,6 +1095,7 @@
     document.getElementById('catTitle').value = '';
     document.getElementById('catDesc').value = '';
     selectedCategoryEmoji = 'folder';
+    fillYearSelect(currentYear);
     renderEmojiGrid('catEmojiGrid', 'category');
     document.getElementById('categoryModal').classList.add('active');
     setTimeout(() => document.getElementById('catTitle').focus(), 100);
@@ -1050,6 +1110,7 @@
     document.getElementById('catTitle').value = cat.title;
     document.getElementById('catDesc').value = cat.desc || '';
     selectedCategoryEmoji = cat.icon || 'folder';
+    fillYearSelect(catYear(cat));
     renderEmojiGrid('catEmojiGrid', 'category');
     document.getElementById('categoryModal').classList.add('active');
   }
@@ -1069,18 +1130,24 @@
     else showToast('הקטגוריה נמחקה ✓', 'success');
   }
 
+  function fillYearSelect(sel) {
+    const ys = new Set(yearsList()); ys.add(CURRENT_YEAR + 1);
+    document.getElementById('catYear').innerHTML = Array.from(ys).sort((a, b) => b - a)
+      .map(y => `<option value="${y}"${y === sel ? ' selected' : ''}>${yearName(y)}</option>`).join('');
+  }
   function closeCategoryModal() { document.getElementById('categoryModal').classList.remove('active'); }
 
   async function saveCategory() {
     const title = document.getElementById('catTitle').value.trim();
     const desc = document.getElementById('catDesc').value.trim();
+    const year = Number(document.getElementById('catYear').value) || CURRENT_YEAR;
     if (!title) { showToast('יש להזין שם קטגוריה', 'error'); return; }
     const oldData = JSON.parse(JSON.stringify(data));
     if (editingCategoryId !== null) {
       const cat = data.categories.find(c => c.id === editingCategoryId);
-      if (cat) { cat.title = title; cat.desc = desc; cat.icon = selectedCategoryEmoji; }
+      if (cat) { cat.title = title; cat.desc = desc; cat.icon = selectedCategoryEmoji; cat.year = year; }
     } else {
-      data.categories.push({ id: generateId(title), title, desc, icon: selectedCategoryEmoji, items: [] });
+      data.categories.push({ id: generateId(title), title, desc, icon: selectedCategoryEmoji, year, items: [] });
     }
     refreshView();
     closeCategoryModal();
@@ -1438,18 +1505,20 @@
   document.getElementById('loginToken').addEventListener('keypress', (e) => { if (e.key === 'Enter') loginAdmin(); });
 
   window.addEventListener('hashchange', () => {
-    const hash = window.location.hash.replace('#', '');
-    if (hash && data.categories.find(c => c.id === hash)) showCategory(hash);
-    else renderHome();
+    const hash = decodeURIComponent(window.location.hash.replace('#', ''));
+    const cat = hash && data.categories.find(c => c.id === hash);
+    if (cat) { currentYear = catYear(cat); renderYearNav(); showCategory(hash); }
+    else { const m = hash.match(/^year-(\d+)$/); currentYear = m ? Number(m[1]) : CURRENT_YEAR; renderHome(); }
   });
 
   (async function init() {
     updateAdminButton();
     if (isAdmin()) document.body.classList.add('admin-mode');
     await fetchData();
-    const hash = window.location.hash.replace('#', '');
-    if (hash && data.categories.find(c => c.id === hash)) showCategory(hash);
-    else renderHome();
+    const hash = decodeURIComponent(window.location.hash.replace('#', ''));
+    const cat = hash && data.categories.find(c => c.id === hash);
+    if (cat) { currentYear = catYear(cat); renderYearNav(); showCategory(hash); }
+    else { const m = hash.match(/^year-(\d+)$/); currentYear = m ? Number(m[1]) : CURRENT_YEAR; renderHome(); }
   })();
 </script>
 
