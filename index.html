@@ -151,6 +151,17 @@
   .fill-save { background: #2E7580; color: #fff; border: 0; border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer; }
   .fill-save:disabled { background: #9CA3AF; }
   .fill-msg { font-size: 12px; } .fill-msg.ok { color: #1E6B34; } .fill-msg.err { color: #B91C1C; }
+  .fill-add { margin: 6px 0 8px; }
+  .fill-add-btn { background: #F9A349; color: #3D2A12; border: 0; border-radius: 999px; padding: 9px 20px; font: inherit; font-weight: 700; cursor: pointer; }
+  .fill-add-btn:hover { background: #F7953A; }
+  .fill-add-form { display: none; background: #fff; border: 1px solid #E3E6E7; border-radius: 16px; padding: 18px 20px; margin-top: 12px; }
+  .fill-add-form.open { display: block; }
+  .fill-add-note { color: #4A4C4F; font-size: 14px; margin: 0 0 12px; }
+  .fa-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px 16px; margin-bottom: 14px; }
+  .fa-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; color: #256069; }
+  .fa-grid label.wide { grid-column: span 2; }
+  .fa-grid input, .fa-grid select { font: inherit; font-weight: 400; font-size: 15px; padding: 8px 10px; border: 1px solid #D1D5DB; border-radius: 8px; color: #2A2B2D; background: #fff; }
+  @media (max-width: 600px) { .fa-grid label.wide { grid-column: auto; } }
   .fill-foot { color: var(--gray); font-size: 13px; margin-top: 14px; }
   .archive-note { background: var(--orange-soft); color: #9a5b0c; border-radius: 12px; padding: 10px 16px; margin-bottom: 20px; font-size: 14px; }
 
@@ -894,9 +905,44 @@
     const table = (title, list) => list.length ? `<h3 class="fill-h">${title}</h3>
       <div class="fill-wrap"><table class="fill-table"><thead><tr><th>השתלמות</th><th>רכז/ת</th><th>מפגש 5</th><th>ענו</th><th>מצב</th>${api ? '<th>משתתפים</th><th>פתרון למידה</th><th></th>' : ''}</tr></thead>
       <tbody>${rows(list)}</tbody></table></div>` : '';
-    document.getElementById('fillBox').innerHTML =
+    const coordOpts = (d.coords || []).map(n => `<option>${escapeHtml(n)}</option>`).join('');
+    const addBox = api ? `<div class="fill-add">
+        <button class="fill-add-btn" onclick="document.getElementById('addForm').classList.toggle('open')">＋ הוספת השתלמות</button>
+        <form id="addForm" class="fill-add-form" onsubmit="addCourse(event)">
+          <p class="fill-add-note">השתלמות שלא מופיעה ברשימה: ממלאים את הפרטים, והשאלון יישלח למנחה אוטומטית 4 ימי עבודה לפני המפגש החמישי.</p>
+          <div class="fa-grid">
+            <label>מספר בקשה<input name="req" required inputmode="numeric" pattern="\\d{1,5}"></label>
+            <label class="wide">שם ההשתלמות<input name="course" required minlength="3"></label>
+            <label>מנחה<input name="mentor" required></label>
+            <label>מייל מנחה<input name="mentorMail" type="email" required dir="ltr"></label>
+            <label>רכז/ת<select name="coord" required><option value="">בחירה…</option>${coordOpts}</select></label>
+            <label>תאריך מפגש 5<input name="date" type="date" required></label>
+            <label>שעה<input name="time" type="time"></label>
+            <label>מספר משתתפים<input name="people" type="number" min="1" max="500"></label>
+            <label>פתרון למידה<input name="solution" inputmode="numeric"></label>
+          </div>
+          <button type="submit" class="fill-save">הוספה</button> <span class="fill-msg" id="addMsg"></span>
+        </form></div>` : '';
+    document.getElementById('fillBox').innerHTML = addBox +
       table('המפגש החמישי כבר התקיים', past) + table('מפגשים קרובים', next) +
       `<p class="fill-foot"><span class="fill-dot g"></span>70% ומעלה <span class="fill-dot y"></span>50%–70% <span class="fill-dot r"></span>פחות מ-50% · דוח נבנה כשמולאו 7 משובים לפחות · עודכן: ${escapeHtml(d.updated || '')}</p>`;
+  }
+
+  async function addCourse(ev) {
+    ev.preventDefault();
+    const f = ev.target, m = document.getElementById('addMsg'), b = f.querySelector('button[type=submit]');
+    const p = { action: 'add' };
+    new FormData(f).forEach((v, k) => p[k] = String(v).trim());
+    b.disabled = true; m.className = 'fill-msg'; m.textContent = 'מוסיף...';
+    try {
+      const r = await fetch(data.fillApi, { method: 'POST', body: JSON.stringify(p) });
+      const j = await r.json();
+      if (j.ok) {
+        m.className = 'fill-msg ok'; m.textContent = 'ההשתלמות נוספה ✓ (תופיע בטבלה תוך דקה)';
+        f.reset(); setTimeout(() => showFill(currentFill), 6000);
+      } else { m.className = 'fill-msg err'; m.textContent = j.msg; }
+    } catch (e) { m.className = 'fill-msg err'; m.textContent = 'ההוספה נכשלה'; }
+    b.disabled = false;
   }
 
   async function saveFill(b) {
