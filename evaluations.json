@@ -21,6 +21,14 @@
           "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/mid-tashpaz-30.html",
           "icon": "bars",
           "createdAt": 1797850740895
+        },
+        {
+          "id": 3,
+          "title": "מתמטיקה למורי כיתות ד–ו",
+          "desc": "מנחה: סימה שרר פרנק\nפתרון למידה 201775",
+          "link": "https://pisga-hadera.github.io/pisga-evaluations/reports/mid-tashpaz-91.html",
+          "icon": "bars",
+          "createdAt": 1798451850357
         }
       ],
       "year": 5787
