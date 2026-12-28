@@ -911,15 +911,14 @@
         <form id="addForm" class="fill-add-form" onsubmit="addCourse(event)">
           <p class="fill-add-note">השתלמות שלא מופיעה ברשימה: ממלאים את הפרטים, והשאלון יישלח למנחה אוטומטית 4 ימי עבודה לפני המפגש החמישי.</p>
           <div class="fa-grid">
-            <label>מספר בקשה<input name="req" required inputmode="numeric" pattern="\\d{1,5}"></label>
+            <label>מספר פתרון למידה<input name="solution" required inputmode="numeric" pattern="\\d{5,7}"></label>
             <label class="wide">שם ההשתלמות<input name="course" required minlength="3"></label>
             <label>מנחה<input name="mentor" required></label>
             <label>מייל מנחה<input name="mentorMail" type="email" required dir="ltr"></label>
             <label>רכז/ת<select name="coord" required><option value="">בחירה…</option>${coordOpts}</select></label>
             <label>תאריך מפגש 5<input name="date" type="date" required></label>
             <label>שעה<input name="time" type="time"></label>
-            <label>מספר משתתפים<input name="people" type="number" min="1" max="500"></label>
-            <label>פתרון למידה<input name="solution" inputmode="numeric"></label>
+            <label>מספר משתתפים<input name="people" type="number" min="1" max="200"></label>
           </div>
           <button type="submit" class="fill-save">הוספה</button> <span class="fill-msg" id="addMsg"></span>
         </form></div>` : '';
